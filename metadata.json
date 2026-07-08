@@ -1,0 +1,6 @@
+{
+  "name": "No Onions Storefront",
+  "description": "Premium plain T-shirts designed for everyday life. Refined fit, substantial cotton, no visible logo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

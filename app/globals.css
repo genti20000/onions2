@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #faf9f7;
+  --foreground: #161616;
+  --warm-white: #f5f2ed;
+  --line: #dedad3;
+}
+
+* {
+  border-color: #e5e2dd;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "kern";
+}
+
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #161616;
+  color: #faf9f7;
+}
+
+@layer components {
+  .page-container {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply text-[11px] uppercase tracking-editorial text-muted;
+  }
+
+  .display-heading {
+    @apply font-serif text-[3.35rem] font-normal leading-[0.96] tracking-[-0.055em] sm:text-7xl lg:text-[5.5rem];
+  }
+
+  .fine-link {
+    @apply relative inline-flex text-xs uppercase tracking-[0.16em];
+  }
+
+  .fine-link::after {
+    content: "";
+    @apply absolute -bottom-2 left-0 h-px w-full origin-right scale-x-0 bg-ink transition-transform duration-500;
+  }
+
+  .fine-link:hover::after {
+    @apply origin-left scale-x-100;
+  }
+
+  .media-frame img {
+    @apply transition-transform duration-[1400ms] ease-out;
+  }
+
+  .media-frame:hover img {
+    @apply scale-[1.025];
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+      opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .image-reveal {
+    clip-path: inset(0 0 12% 0);
+    transition: clip-path 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .image-reveal.is-visible {
+    clip-path: inset(0);
+  }
+
+  .scroll-mark {
+    @apply translate-y-1 opacity-70 transition-transform duration-500;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .image-reveal {
+    clip-path: none;
+  }
+}
